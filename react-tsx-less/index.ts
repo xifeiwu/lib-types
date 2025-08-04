@@ -2,7 +2,11 @@
 export interface StaticConfig {
   from: string;
   filter?: (fullPath: string) => boolean;
-  /** used to seperate static file, when more than one static config exist */
+  /**
+   * identify the target dir the static files copy to
+   * 1. for project, to is ''
+   * 2. for app, the value of to is STATIC_DIR + entryName
+   */
   to?: string;
   /** describe the content of static file */
   description?: string;
