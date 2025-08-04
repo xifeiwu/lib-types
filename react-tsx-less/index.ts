@@ -3,7 +3,7 @@ export interface StaticConfig {
   from: string;
   filter?: (fullPath: string) => boolean;
   /** used to seperate static file, when more than one static config exist */
-  dirPrefix?: string;
+  to?: string;
   /** describe the content of static file */
   description?: string;
 }
