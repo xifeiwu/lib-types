@@ -1,0 +1,88 @@
+/** static info for CopyPlugin */
+export interface StaticConfig {
+  from: string;
+  filter?: (fullPath: string) => boolean;
+  /** used to seperate static file, when more than one static config exist */
+  dirPrefix?: string;
+  /** describe the content of static file */
+  description?: string;
+}
+/** static info for CopyPlugin */
+export interface StaticInfo extends Pick<StaticConfig, 'from' | 'description' | 'filter'> {
+  /** relative url prefix to static files */
+  to: string;
+  /** relative path to dist dir */
+  files: string[];
+}
+
+export interface HtmlTemplateProps {
+  title?: string;
+  favicon?: string;
+  body?: string;
+}
+
+/**
+ * value of HtmlTemplate can be:
+ * 1. full path to template file(Must ends with '.html')
+ * 2. template content
+ * 3. using default template file, and override some config
+ */
+export type HtmlTemplate = string | HtmlTemplateProps;
+
+/**
+ * config that can be used cross multiple apps
+ */
+export interface AppCommonConfig {
+  htmlTemplate?: HtmlTemplate;
+  /** static */
+  staticConfigList?: Array<StaticConfig>;
+}
+
+/** AppConfig is for config, AppInfo is for use */
+export interface AppConfig extends AppCommonConfig {
+  /** name of entry: the name of .js and .css after */
+  entryName: string;
+  /** path for entry file */
+  entryFile: string;
+}
+/** AppInfo is the AppConfig after handle */
+export interface AppInfo extends Omit<AppConfig, 'htmlTemplate' | 'staticConfigList'> {
+  htmlTemplate?: string;
+  staticInfoList?: Array<StaticInfo>;
+}
+
+export interface ProjectConfig extends AppCommonConfig {
+  name?: string;
+  baseDir?: string;
+  distDir?: string;
+  description?: string;
+  port: number;
+  /** used to pass variable to clint side */
+  definePlugin?: {
+    [key: string]: string;
+  };
+  /** alias to relative path */
+  alias?: {
+    [key: string]: string;
+  };
+  apps: Array<AppConfig>;
+}
+
+export interface ProjectInfo
+  extends Omit<ProjectConfig, 'name' | 'baseDir' | 'distDir' | 'htmlTemplate' | 'staticConfigList' | 'apps'> {
+  name: string;
+  baseDir: string;
+  distDir: string;
+  htmlTemplate: string;
+  staticInfoList?: Array<StaticInfo>;
+  apps: Array<AppInfo>;
+}
+
+// declare global {
+//   interface Window {
+//     buildEnv: {
+//       timestamp: number;
+//     };
+//     projectInfo: ProjectInfo;
+//   }
+// }
