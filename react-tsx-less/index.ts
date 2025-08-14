@@ -46,7 +46,7 @@ export interface AppCommonConfig {
 export interface AppConfig extends AppCommonConfig {
   /** name of entry: the name of .js and .css after */
   entryName: string;
-  /** path for entry file */
+  /** path for entry file: only support absolute path or path starts with ./ */
   entryFile: string;
 }
 /** AppInfo is the AppConfig after handle */
