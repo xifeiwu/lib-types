@@ -55,13 +55,15 @@ export interface AppInfo extends Omit<AppConfig, 'htmlTemplate' | 'staticConfigL
   staticInfoList?: Array<StaticInfo>;
 }
 
-export interface ProjectConfig extends AppCommonConfig {
-  name?: string;
-  baseDir?: string;
-  distDir?: string;
-  description?: string;
+export interface StandardProjectConfig extends AppCommonConfig {
+  name: string;
   /** will find a free port if value is undefined */
-  port?: number;
+  port: number;
+  /** Must be absolute path */
+  baseDir: string;
+  /** Must be absolute path */
+  distDir: string;
+  description?: string;
   /** used to pass variable to clint side */
   definePlugin?: {
     [key: string]: string;
@@ -73,8 +75,13 @@ export interface ProjectConfig extends AppCommonConfig {
   apps: Array<AppConfig>;
 }
 
+export interface ProjectConfig extends Partial<StandardProjectConfig> {
+  /** a map from entryName to dir path  */
+  useEntryModelForDirs?: Record<string, string>;
+}
+
 export interface ProjectInfo
-  extends Omit<ProjectConfig, 'name' | 'baseDir' | 'distDir' | 'htmlTemplate' | 'staticConfigList' | 'apps'> {
+  extends Omit<StandardProjectConfig, 'htmlTemplate' | 'staticConfigList' | 'apps'> {
   name: string;
   baseDir: string;
   distDir: string;
