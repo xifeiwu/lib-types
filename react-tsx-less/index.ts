@@ -60,7 +60,8 @@ export interface ProjectConfig extends AppCommonConfig {
   baseDir?: string;
   distDir?: string;
   description?: string;
-  port: number;
+  /** will find a free port if value is undefined */
+  port?: number;
   /** used to pass variable to clint side */
   definePlugin?: {
     [key: string]: string;
