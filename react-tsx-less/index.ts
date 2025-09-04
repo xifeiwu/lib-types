@@ -3,7 +3,7 @@ export interface StaticConfig {
   from: string;
   filter?: (fullPath: string) => boolean;
   /**
-   * identify the target dir the static files copy to
+   * If to is not undefined, will get default value in the following way:
    * 1. for project, to is ''
    * 2. for app, the value of to is STATIC_DIR + entryName
    */
