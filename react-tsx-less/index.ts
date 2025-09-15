@@ -1,11 +1,13 @@
 /** static info for CopyPlugin */
 export interface StaticConfig {
+  /** should be relative path of baseDir */
   from: string;
   filter?: (fullPath: string) => boolean;
   /**
-   * If to is not undefined, will get default value in the following way:
-   * 1. for project, to is ''
+   * Will get default value in the following way:
+   * 1. for project, to is STATIC_DIR
    * 2. for app, the value of to is STATIC_DIR + entryName
+   * 3. use '' as final value if to is undefined
    */
   to?: string;
   /** describe the content of static file */
