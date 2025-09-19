@@ -14,12 +14,12 @@ interface PathInfoForRecur {
  * relativePath: path relative to root
  * baseName: one level filename, not include any child dir. like value return from path.basename
  */
-type FileFilter = (pathInfo: PathInfoForRecur) => boolean;
+// type FileFilter = (pathInfo: PathInfoForRecur) => boolean;
 
 export interface StaticConfig {
   /** should be relative path of baseDir */
   from: string;
-  filter?: FileFilter;
+  filter?: (relativePath: string) => boolean;
   /**
    * Will get default value in the following way:
    * 1. for project, to is STATIC_DIR
