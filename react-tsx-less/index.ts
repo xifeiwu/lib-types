@@ -109,6 +109,14 @@ export interface ProjectInfo
   apps: Array<AppInfo>;
 }
 
+export interface FeStaticFileInfo {
+  text: string;
+  href: string;
+  attrs: {
+    source: string;
+  };
+  file: string;
+}
 // declare global {
 //   interface Window {
 //     buildEnv: {
