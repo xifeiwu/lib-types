@@ -30,3 +30,9 @@ export interface GitRepoInfo {
 export interface GitRepoInfoTree {
   [repoOrCategoryName: string]: GitRepoInfo | GitRepoInfoTree;
 }
+
+export interface GitRepoConfigFileExport {
+  repoInfoTree: GitRepoInfoTree;
+  /** relative path to host dir for whole sub repos  */
+  repoDir?: string;
+}
