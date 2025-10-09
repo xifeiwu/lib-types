@@ -20,19 +20,18 @@ export interface StaticConfig {
   /** should be relative path of baseDir */
   from: string;
   filter?: (relativePath: string) => boolean;
-  /**
-   * Will get default value in the following way:
-   * 1. for project, to is STATIC_DIR
-   * 2. for app, the value of to is STATIC_DIR + entryName
-   * 3. use '' as final value if to is undefined
-   */
   to?: string;
   /** describe the content of static file */
   description?: string;
 }
 /** static info for CopyPlugin */
 export interface StaticInfo extends Pick<StaticConfig, 'from' | 'description' | 'filter'> {
-  /** relative url prefix to static files */
+  /**
+   * relative url prefix to static files, will get default value in the following way:
+   * 1. for project, to is STATIC_DIR
+   * 2. for app, the value of to is STATIC_DIR + entryName
+   * 3. use '' as final value if to is undefined
+   */
   to: string;
   /** relative path to dist dir */
   files: string[];
