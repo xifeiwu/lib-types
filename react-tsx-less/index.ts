@@ -73,10 +73,22 @@ export interface AppInfo extends Omit<AppConfig, 'htmlTemplate' | 'staticConfigL
   staticInfoList?: Array<StaticInfo>;
 }
 
+
+/**
+ * This type is referred from WebpackDevServer.Configuration
+ */
+interface DevConfig {
+  /** will find a free port if value is undefined */
+  port?: number;
+  proxy?: Record<
+    string,
+    {
+      target: string;
+    }
+  >;
+}
 export interface StandardProjectConfig extends AppCommonConfig {
   name: string;
-  /** will find a free port if value is undefined */
-  port: number;
   /** Must be absolute path */
   baseDir: string;
   /** Must be absolute path */
@@ -91,15 +103,24 @@ export interface StandardProjectConfig extends AppCommonConfig {
     [key: string]: string;
   };
   apps: Array<AppConfig>;
+  dev: DevConfig;
 }
 
+/**
+ * Used to config project
+ */
 export interface ProjectConfig extends Partial<StandardProjectConfig> {
   /** a map from entryName to dir path  */
   useEntryModelForDirs?: Record<string, string>;
 }
 
-export interface ProjectInfo
-  extends Omit<StandardProjectConfig, 'htmlTemplate' | 'staticConfigList' | 'apps'> {
+/**
+ * Info of project, their value comes from ProjectCOnfig
+ */
+export interface ProjectInfo extends Omit<
+  StandardProjectConfig,
+  'htmlTemplate' | 'staticConfigList' | 'apps'
+> {
   name: string;
   baseDir: string;
   distDir: string;
