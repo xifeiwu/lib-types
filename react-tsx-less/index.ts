@@ -84,7 +84,7 @@ interface DevConfig {
     string,
     {
       target: string;
-      pathRewrite(url: string, req: {parsedUrl: {pathname: string}}): string;
+      pathRewrite?: (url: string, req: {parsedUrl: {pathname: string}}) => string;
     }
   >;
 }
