@@ -84,6 +84,7 @@ interface DevConfig {
     string,
     {
       target: string;
+      changeOrigin?: boolean;
       pathRewrite?: (path: string, req: {parsedUrl: {pathname: string}}) => string;
     }
   >;
