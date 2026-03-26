@@ -6,7 +6,7 @@
  */
 type PostPullFunc = (info: {repoFullPath: string}) => Promise<boolean | void>;
 export type PostPullCmds = Array<PostPullFunc | string | {cmd: string; ignoreStatus?: number[]}>;
-export interface GitRepoInfo {
+export interface SubRepoConfig {
   source: Array<{
     /** the remote name of current source */
     origin?: string;
@@ -28,12 +28,12 @@ export interface GitRepoInfo {
   description?: string[];
 }
 
-export interface GitRepoInfoTree {
-  [repoOrCategoryName: string]: GitRepoInfo | GitRepoInfoTree;
+export interface SubRepoInfoTree {
+  [repoOrCategoryName: string]: SubRepoConfig | SubRepoInfoTree;
 }
 
-export interface GitRepoConfigFileExport {
-  repoInfoTree: GitRepoInfoTree;
+export interface SubRepoConfigFileExport {
+  repoInfoTree: SubRepoInfoTree;
   /** relative path to host dir for whole sub repos  */
-  repoDir?: string;
+  repoBaseDir?: string;
 }
