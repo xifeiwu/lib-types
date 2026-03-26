@@ -4,8 +4,8 @@
  * 2. Not blocked by network issue when can't not loading distinct submodule
  * 3. Can manage  vendor in different version if necessary, such axios, axios-v0
  */
-type PostPullFunc = (info: {repoFullPath: string}) => Promise<boolean | void>;
-export type PostPullCmds = Array<PostPullFunc | string | {cmd: string; ignoreStatus?: number[]}>;
+export type SubRepoPostPullFunc = (info: {repoFullPath: string; hostDir: string}) => Promise<boolean | void>;
+export type SubRepoPostPullCmds = Array<SubRepoPostPullFunc | string | {cmd: string; ignoreStatus?: number[]}>;
 export interface SubRepoConfig {
   source: Array<{
     /** the remote name of current source */
@@ -23,7 +23,7 @@ export interface SubRepoConfig {
   /** path relative to project dir, default value is vendor${vendorKey} */
   relativePath?: string;
   /** The shell command to run in relativePath dir after pull code success, */
-  postPullCmds?: PostPullCmds;
+  postPullCmds?: SubRepoPostPullCmds;
   /** some comment on this repo */
   description?: string[];
 }
