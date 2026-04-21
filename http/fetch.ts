@@ -26,8 +26,10 @@ export interface UrlProps extends Partial<Pick<URL, 'href' | 'pathname' | 'hash'
   };
 }
 
+type HttpMethodVerb = 'get' | 'post' | 'put' | 'delete' | 'patch' | 'options' | 'head';
+
 export interface HttpRequestOptions<Payload = any> extends UrlProps {
-  method?: 'get' | 'post' | 'put' | 'delete' | 'patch' | 'options' | 'head';
+  method?: HttpMethodVerb | Uppercase<HttpMethodVerb>;
   headers?: Record<string, string | string[] | undefined>;
   data?: Payload;
   timeout?: number;
