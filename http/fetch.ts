@@ -1,3 +1,5 @@
+import type {UrlProps} from './url';
+
 type HttpMethodVerb = 'get' | 'post' | 'put' | 'delete' | 'patch' | 'options' | 'head';
 
 export interface HttpRequestOptions<Payload = any> extends UrlProps {
