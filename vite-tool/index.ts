@@ -16,7 +16,6 @@ export interface BuildEnv {
 }
 
 export interface CustomizeOptions {
-  env?: 'dev' | 'production';
   plugins?: Array<'react'>;
   buildEnv?: Partial<BuildEnv>;
 }
