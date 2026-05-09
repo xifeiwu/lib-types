@@ -1,11 +1,22 @@
+import type {ExecSyncOptions} from 'child_process';
+
 /**
  * For easy management of submodule, compared to git submodule, manager submodule projects by this script have benefits:
  * 1. Easy to add or remove a vendor, if don't want to track the submodule, just remove the dir and related config in the following
  * 2. Not blocked by network issue when can't not loading distinct submodule
  * 3. Can manage  vendor in different version if necessary, such axios, axios-v0
  */
+export interface ExecCmdOptions extends ExecSyncOptions {
+  more?: {
+    log?: boolean;
+    ignoreStatus?: number[];
+  };
+}
+
 export type SubRepoPostPullFunc = (info: {repoFullPath: string; hostDir: string}) => Promise<boolean | void>;
-export type SubRepoPostPullCmds = Array<SubRepoPostPullFunc | string | {cmd: string; ignoreStatus?: number[]}>;
+export type SubRepoPostPullCmds = Array<
+  SubRepoPostPullFunc | string | {cmd: string; options?: ExecCmdOptions}
+>;
 export interface SubRepoConfig {
   source?: Array<{
     /** the remote name of current source */
