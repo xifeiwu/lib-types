@@ -1,12 +1,13 @@
-import type {ExecSyncOptions} from 'child_process';
-
 /**
  * For easy management of submodule, compared to git submodule, manager submodule projects by this script have benefits:
  * 1. Easy to add or remove a vendor, if don't want to track the submodule, just remove the dir and related config in the following
  * 2. Not blocked by network issue when can't not loading distinct submodule
  * 3. Can manage  vendor in different version if necessary, such axios, axios-v0
  */
-export interface ExecCmdOptions extends ExecSyncOptions {
+type IOType = 'overlapped' | 'pipe' | 'ignore' | 'inherit';
+type StdioOptions = IOType | Array<IOType | 'ipc' | number | null | undefined>;
+export interface ExecCmdOptions {
+  stdio?: StdioOptions;
   more?: {
     log?: boolean;
     ignoreStatus?: number[];
