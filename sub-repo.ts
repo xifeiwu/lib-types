@@ -7,7 +7,7 @@
 export type SubRepoPostPullFunc = (info: {repoFullPath: string; hostDir: string}) => Promise<boolean | void>;
 export type SubRepoPostPullCmds = Array<SubRepoPostPullFunc | string | {cmd: string; ignoreStatus?: number[]}>;
 export interface SubRepoConfig {
-  source: Array<{
+  source?: Array<{
     /** the remote name of current source */
     origin?: string;
     /** git address */
