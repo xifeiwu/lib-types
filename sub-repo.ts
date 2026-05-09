@@ -7,6 +7,15 @@
 type IOType = 'overlapped' | 'pipe' | 'ignore' | 'inherit';
 type StdioOptions = IOType | Array<IOType | 'ipc' | number | null | undefined>;
 export interface ExecCmdOptions {
+  cwd?: string;
+  env?: Record<string, string>;
+  encoding?: string;
+  timeout?: number;
+  maxBuffer?: number;
+  killSignal?: string;
+  shell?: string;
+  uid?: number;
+  gid?: number;
   stdio?: StdioOptions;
   more?: {
     log?: boolean;
