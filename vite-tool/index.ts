@@ -1,8 +1,7 @@
 export interface AppInfo {
-  entryName: string;
   entryNames: string[];
-  entryFile: string;
-  staticInfoList: any[];
+  entryFile?: string;
+  staticInfoList?: any[];
 }
 
 export interface ProjectInfo {
