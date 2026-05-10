@@ -17,6 +17,6 @@ export interface BuildEnv {
 
 export interface CustomizeOptions {
   plugins?: Array<'react'>;
-  redirect404?: string[] | true;
+  redirect?: Record<string, Array<string | RegExp>>;
   buildEnv?: Partial<BuildEnv>;
 }
