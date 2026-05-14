@@ -17,6 +17,6 @@ export interface BuildEnv {
 
 export interface CustomizeOptions {
   plugins?: Array<'react' | 'tailwindcss'>;
-  redirect?: Record<string, Array<string | RegExp>>;
+  redirect?: Record<string, string[]>;
   buildEnv?: Partial<BuildEnv>;
 }
